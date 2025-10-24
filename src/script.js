@@ -23,6 +23,7 @@ if (document.getElementById('map-title')) {
     fetch('/maps')
     .then(res => res.json())
     .then(maps => {
+        console.log(maps)
         const map = maps.find(m => m.mapId === mapId)
         document.getElementById('map-title').textContent = map ? map.name : 'Unknown Map'
     })
