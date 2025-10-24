@@ -20,6 +20,8 @@ app.get(`/leaderboard/:mapId`, (req, res) => {
   const mapId = req.params.mapId
   const filePath = path.join(__dirname, `leaderboards`, `${mapId}.json`)
 
+  console.log(mapId)
+
   if (!fs.existsSync(filePath)) {
     const newData = { mapId, leaderboard: [] }
     fs.writeFileSync(filePath, JSON.stringify(newData, null, 2))
