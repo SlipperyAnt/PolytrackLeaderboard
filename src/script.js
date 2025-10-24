@@ -7,7 +7,7 @@ if (document.getElementById('map-list')) {
             const li = document.createElement('li')
             const link = document.createElement('a')
             console.log(map.name)
-            link.href = `map.html?map=${map.id}`
+            link.href = `map.html?map=${map.mapId}`
             link.textContent = map.name
             li.appendChild(link)
             list.appendChild(li)
