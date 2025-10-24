@@ -18,12 +18,12 @@ app.get('/maps', (req, res) => {
 // Get leaderboard for a specific map
 app.get('/leaderboard/:mapId', (req, res) => {
   const mapId = req.params.mapId
-  const filePath = path.join(__dirname, 'leaderboards', `${mapId}.json`)
+  const filePath = path.join(__dirname, 'leaderboards', '${mapId}.json')
 
   if (!fs.existsSync(filePath)) {
     const newData = { mapId, leaderboard: [] }
     fs.writeFileSync(filePath, JSON.stringify(newData, null, 2))
-    console.log(`Created new leaderboard for ${mapId}`)
+    console.log('Created new leaderboard for ${mapId}')
   }
 
   const data = JSON.parse(fs.readFileSync(filePath))
@@ -35,7 +35,7 @@ app.post('/leaderboard/:mapId', (req, res) => {
   const mapId = req.params.mapId
   const { name, time } = req.body
 
-  const filePath = path.join(__dirname, 'leaderboards', `${mapId}.json`)
+  const filePath = path.join(__dirname, 'leaderboards', '${mapId}.json')
 
   if (!fs.existsSync(filePath)) {
     fs.writeFileSync(filePath, JSON.stringify({ mapId, leaderboard: [] }, null, 2))
@@ -50,5 +50,5 @@ app.post('/leaderboard/:mapId', (req, res) => {
 })
 
 app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`)
+  console.log('Server running at http://localhost:${PORT}')
 })
