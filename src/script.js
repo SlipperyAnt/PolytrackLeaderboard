@@ -6,7 +6,7 @@ if (document.getElementById('map-list')) {
         maps.forEach(map => {
             const li = document.createElement('li')
             const link = document.createElement('a')
-            link.href = ' map.html?map=${map.id}'
+            link.href = `map.html?map=${map.id}`
             link.textContent = map.name
             li.appendChild(link)
             list.appendChild(li)
@@ -17,13 +17,12 @@ if (document.getElementById('map-list')) {
 // ----- MAP PAGE -----
 if (document.getElementById('map-title')) {
     const params = new URLSearchParams(window.location.search)
-    const mapId = params.get('mapId')
-    console.log(mapId)
+    const mapId = params.get('map')
+
     // Load map name
     fetch('/maps')
     .then(res => res.json())
     .then(maps => {
-        console.log(maps).stringify()
         const map = maps.find(m => m.mapId === mapId)
         document.getElementById('map-title').textContent = map ? map.name : 'Unknown Map'
     })
@@ -31,13 +30,13 @@ if (document.getElementById('map-title')) {
     const leaderboardEl = document.getElementById('leaderboard')
 
     function loadLeaderboard() {
-        fetch('/leaderboard/${mapId}')
+        fetch(`/leaderboard/${mapId}`)
         .then(res => res.json())
         .then(data => {
             leaderboardEl.innerHTML = ''
             data.leaderboard.forEach(entry => {
                 const li = document.createElement('li')
-                li.textContent = '${entry.name} - ${entry.time}s'
+                li.textContent = `${entry.name} - ${entry.time}s`
                 leaderboardEl.appendChild(li)
             })
         })
@@ -51,7 +50,7 @@ if (document.getElementById('map-title')) {
         const name = document.getElementById('name').value
         const time = parseFloat(document.getElementById('time').value)
 
-        fetch('/leaderboard/${mapId}', {
+        fetch(`/leaderboard/${mapId}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ name, time })
