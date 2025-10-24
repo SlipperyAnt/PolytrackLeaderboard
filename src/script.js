@@ -17,15 +17,13 @@ if (document.getElementById('map-list')) {
 // ----- MAP PAGE -----
 if (document.getElementById('map-title')) {
     const params = new URLSearchParams(window.location.search)
-    const mapId = params.get('map')
+    const mapId = params.get('mapId')
 
     // Load map name
     fetch('/maps')
     .then(res => res.json())
     .then(maps => {
         const map = maps.find(m => m.mapId === mapId)
-        console.log(map.name)
-        console.log("looking for: " + mapId)
         document.getElementById('map-title').textContent = map ? map.name : 'Unknown Map'
     })
 
