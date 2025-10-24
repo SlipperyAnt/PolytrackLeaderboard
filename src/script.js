@@ -24,6 +24,8 @@ if (document.getElementById('map-title')) {
     .then(res => res.json())
     .then(maps => {
         const map = maps.find(m => m.mapId === mapId)
+        console.log(map.name)
+        console.log("looking for: " + mapId)
         document.getElementById('map-title').textContent = map ? map.name : 'Unknown Map'
     })
 
