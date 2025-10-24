@@ -6,6 +6,7 @@ if (document.getElementById('map-list')) {
         maps.forEach(map => {
             const li = document.createElement('li')
             const link = document.createElement('a')
+            console.log(map.name)
             link.href = `map.html?map=${map.id}`
             link.textContent = map.name
             li.appendChild(link)
