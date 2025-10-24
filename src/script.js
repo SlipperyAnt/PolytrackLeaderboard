@@ -18,7 +18,7 @@ if (document.getElementById('map-list')) {
 if (document.getElementById('map-title')) {
     const params = new URLSearchParams(window.location.search)
     const mapId = params.get('mapId')
-
+    console.log(mapId)
     // Load map name
     fetch('/maps')
     .then(res => res.json())
