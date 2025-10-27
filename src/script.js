@@ -6,7 +6,6 @@ if (document.getElementById('map-list')) {
         maps.forEach(map => {
             const li = document.createElement('li')
             const link = document.createElement('a')
-            console.log(map.name)
             link.href = `map.html?map=${map.mapId}`
             link.textContent = map.name
             li.appendChild(link)
@@ -63,3 +62,13 @@ if (document.getElementById('map-title')) {
         })
     })
 }
+
+document.addEventListener('keydown', (e) =>{
+    if(e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'c') {
+        if(document.getElementById('map-list')) {
+            const 
+        } else if(document.getElementById('map-title')) {
+
+        }
+    }
+})
