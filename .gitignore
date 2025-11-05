@@ -1,0 +1,5 @@
+# do not keep track of node files
+node_modules
+
+# do not keep track of lock files
+package-lock.json
